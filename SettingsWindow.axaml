@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="380"
+        x:Class="EnterpriseMetricsApp.SettingsWindow"
+        Width="520" Height="380"
+        MinWidth="460" MinHeight="340"
+        Background="DarkSlateGray"
+        WindowStartupLocation="CenterOwner"
+        Title="Настройки — Вариант 21">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+        <TextBlock Grid.Row="0"
+                   Text="Настройки приложения"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Margin="0,0,0,12"/>
+
+        <Border Grid.Row="1"
+                Background="Black"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="14">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="220,*" VerticalAlignment="Center">
+                    <TextBlock Grid.Column="0"
+                               Text="Операция по умолчанию:"
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                    <ComboBox Grid.Column="1"
+                              x:Name="DefaultOperationComboBox"
+                              SelectedIndex="0">
+                        <ComboBoxItem Content="Годовая прибыль на одного работника"/>
+                        <ComboBoxItem Content="Среднемесячная прибыль предприятия"/>
+                        <ComboBoxItem Content="Масштаб предприятия по числу сотрудников"/>
+                    </ComboBox>
+                </Grid>
+
+                <CheckBox x:Name="DefaultRublesCheckBox"
+                          Foreground="White"
+                          Content="Показывать прибыль в рублях по умолчанию"/>
+
+                <CheckBox x:Name="ShowToolbarOnStartCheckBox"
+                          Foreground="White"
+                          IsChecked="True"
+                          Content="Показывать панель инструментов при запуске"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10"
+                    Margin="0,12,0,0">
+            <Button x:Name="SaveButton"
+                    Content="Сохранить"
+                    Width="110"
+                    Height="32"
+                    Click="SaveButton_Click"/>
+            <Button x:Name="CancelButton"
+                    Content="Отмена"
+                    Width="110"
+                    Height="32"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

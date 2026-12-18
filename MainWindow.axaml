@@ -2,10 +2,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="640"
+        mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="680"
         x:Class="EnterpriseMetricsApp.MainWindow"
-        Width="720" Height="640"
-        MinWidth="560" MinHeight="580"
+        Width="720" Height="680"
+        MinWidth="560" MinHeight="600"
         Background="DarkSlateGray"
         WindowStartupLocation="CenterScreen"
         Title="Показатели работы предприятия — Вариант 21">
@@ -64,12 +64,19 @@
         </Border>
 
         <Grid Grid.Row="2" RowDefinitions="Auto,*" Margin="16">
-            <TextBlock Grid.Row="0"
-                       Text="Показатели работы предприятия"
-                       FontSize="20"
-                       FontWeight="Bold"
-                       Foreground="White"
-                       Margin="0,0,0,12"/>
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                <TextBlock Grid.Column="0"
+                           Text="Показатели работы предприятия"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+                <TextBlock Grid.Column="1"
+                           Text="{Binding ElementName=CompanyNameInput, Path=Text, Mode=OneWay}"
+                           FontSize="14"
+                           Foreground="LightBlue"
+                           VerticalAlignment="Bottom"
+                           Margin="12,0,0,2"/>
+            </Grid>
 
             <Border Grid.Row="1"
                     Background="Black"
@@ -130,9 +137,14 @@
                         </StackPanel>
                     </Border>
 
-                    <CheckBox x:Name="ShowInRublesCheckBox"
-                              Foreground="White"
-                              Content="Показать прибыль в рублях вместо тыс. руб."/>
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <CheckBox x:Name="ShowInRublesCheckBox"
+                                  Foreground="White"
+                                  Content="Показать прибыль в рублях вместо тыс. руб."/>
+                        <CheckBox Foreground="LightGray"
+                                  Content="Дублировать режим рублей"
+                                  IsChecked="{Binding ElementName=ShowInRublesCheckBox, Path=IsChecked, Mode=TwoWay}"/>
+                    </StackPanel>
 
                     <Button x:Name="CalculateButton"
                             Content="Рассчитать"
@@ -161,10 +173,11 @@
             </Border>
         </Grid>
 
-        <TextBlock Grid.Row="3"
-                   x:Name="StatusText"
-                   Text="Этап 4: меню и панель инструментов"
-                   Foreground="LightGray"
-                   Margin="16,0,16,12"/>
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="16,0,16,12">
+            <TextBlock Grid.Column="0"
+                       x:Name="StatusText"
+                       Text="Этап 5: модальное окно и привязки"
+                       Foreground="LightGray"/>
+        </Grid>
     </Grid>
 </Window>
