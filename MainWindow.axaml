@@ -4,6 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="680"
         x:Class="EnterpriseMetricsApp.MainWindow"
+        Icon="avares://EnterpriseMetricsApp/Assets/app.ico"
         Width="720" Height="680"
         MinWidth="560" MinHeight="600"
         Background="DarkSlateGray"
@@ -176,7 +177,7 @@
         <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="16,0,16,12">
             <TextBlock Grid.Column="0"
                        x:Name="StatusText"
-                       Text="Этап 5: модальное окно и привязки"
+                       Text="Этап 6: название и значок приложения"
                        Foreground="LightGray"/>
         </Grid>
     </Grid>

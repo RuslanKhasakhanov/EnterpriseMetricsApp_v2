@@ -14,7 +14,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _settings = AppSettings.Load();
         ApplySettingsToWindow(_settings);
-        StatusText.Text = "Этап 5: модальное окно и привязки";
+        StatusText.Text = "Этап 6: иконка приложения и оформление";
     }
 
     private void ApplySettingsToWindow(AppSettings settings)
