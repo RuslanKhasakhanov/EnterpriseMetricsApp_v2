@@ -85,7 +85,8 @@
                         Content="Рассчитать"
                         Width="140"
                         Height="34"
-                        HorizontalAlignment="Left"/>
+                        HorizontalAlignment="Left"
+                        Click="CalculateButton_Click"/>
 
                 <Border Background="DimGray"
                         BorderBrush="Gray"
@@ -108,7 +109,7 @@
 
         <TextBlock Grid.Row="2"
                    x:Name="StatusText"
-                   Text="Этап 2: выбор операции"
+                   Text="Этап 3: расчёты и проверка ввода"
                    Foreground="LightGray"
                    Margin="0,10,0,0"/>
     </Grid>
