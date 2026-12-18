@@ -1,9 +1,22 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="EnterpriseMetricsApp.MainWindow"
-        Title="EnterpriseMetricsApp">
-    Welcome to Avalonia!
+        Width="720"
+        Height="480"
+        Title="Показатели работы предприятия">
+    <StackPanel Margin="16" Spacing="10">
+        <TextBlock Text="Название предприятия:" FontWeight="Bold"/>
+        <TextBox x:Name="CompanyNameBox" Watermark="Например, ООО Север"/>
+
+        <TextBlock Text="Численность работников (чел.):"/>
+        <TextBox x:Name="EmployeesBox" Watermark="Введите целое число"/>
+
+        <TextBlock Text="Годовая прибыль (тыс. руб.):"/>
+        <TextBox x:Name="ProfitBox" Watermark="Например, 12500"/>
+
+        <Button x:Name="CalculateButton" Content="Рассчитать" Width="140"/>
+
+        <TextBlock Text="Результат:" FontWeight="Bold" Margin="0,8,0,0"/>
+        <TextBlock x:Name="ResultText" Text="Ожидание расчёта" TextWrapping="Wrap"/>
+    </StackPanel>
 </Window>
