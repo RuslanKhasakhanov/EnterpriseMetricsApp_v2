@@ -10,10 +10,36 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        StatusText.Text = "Этап 3: расчёты и проверка ввода";
+        StatusText.Text = "Этап 4: меню и панель инструментов";
     }
 
-    private void CalculateButton_Click(object? sender, RoutedEventArgs e)
+    private void CalculateAction_Click(object? sender, RoutedEventArgs e) => ExecuteCalculation();
+
+    private void ClearAction_Click(object? sender, RoutedEventArgs e) => ClearFields();
+
+    private void ExitAction_Click(object? sender, RoutedEventArgs e) => Close();
+
+    private void ToggleToolbar_Click(object? sender, RoutedEventArgs e)
+    {
+        bool nextVisible = !ToolBarPanel.IsVisible;
+        ToolBarPanel.IsVisible = nextVisible;
+        MenuToggleToolbarItem.Header = nextVisible ? "Скрыть панель инструментов" : "Показать панель инструментов";
+        ToolHideBarButton.Content = nextVisible ? "Скрыть панель" : "Показать панель";
+        StatusText.Text = nextVisible ? "Панель инструментов отображается." : "Панель инструментов скрыта.";
+    }
+
+    private void SettingsAction_Click(object? sender, RoutedEventArgs e)
+    {
+        StatusText.Text = "Параметры окна будут добавлены на этапе 5.";
+    }
+
+    private void AboutAction_Click(object? sender, RoutedEventArgs e)
+    {
+        ResultText.Text = "Показатели работы предприятия (Вариант 21)\nAvalonia UI, .NET 10.0.";
+        StatusText.Text = "Открыта справка о программе.";
+    }
+
+    private void ExecuteCalculation()
     {
         string companyName = CompanyNameInput.Text?.Trim() ?? string.Empty;
         if (string.IsNullOrWhiteSpace(companyName))
@@ -66,6 +92,17 @@ public partial class MainWindow : Window
 
         ResultText.Text = $"Предприятие: {companyName}\n{resultLine}";
         StatusText.Text = "Расчёт выполнен успешно.";
+    }
+
+    private void ClearFields()
+    {
+        CompanyNameInput.Text = string.Empty;
+        EmployeesCountInput.Text = string.Empty;
+        AnnualProfitInput.Text = string.Empty;
+        ProfitPerEmployeeRadio.IsChecked = true;
+        ShowInRublesCheckBox.IsChecked = false;
+        ResultText.Text = "Ожидание расчёта...";
+        StatusText.Text = "Поля очищены.";
     }
 
     private void SetError(string message)
