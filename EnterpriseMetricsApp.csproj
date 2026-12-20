@@ -4,7 +4,6 @@
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net10.0</TargetFramework>
 		<Nullable>enable</Nullable>
-		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<AssemblyTitle>Показатели работы предприятия</AssemblyTitle>
 		<Product>Показатели работы предприятия</Product>
 		<ApplicationIcon>Assets\app.ico</ApplicationIcon>

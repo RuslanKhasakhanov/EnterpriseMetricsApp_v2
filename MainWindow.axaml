@@ -2,17 +2,17 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="680"
+        mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="420"
         x:Class="EnterpriseMetricsApp.MainWindow"
         Icon="avares://EnterpriseMetricsApp/Assets/app.ico"
-        Width="720" Height="680"
-        MinWidth="560" MinHeight="600"
+        Width="640" Height="420"
+        MinWidth="520" MinHeight="380"
         Background="DarkSlateGray"
         WindowStartupLocation="CenterScreen"
         Title="Показатели работы предприятия — Вариант 21">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto">
-        <Menu Grid.Row="0" Background="Black" Foreground="White">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Menu Grid.Row="0" Foreground="White">
             <MenuItem Header="Действия">
                 <MenuItem x:Name="MenuCalculateItem"
                           Header="Рассчитать"
@@ -20,6 +20,16 @@
                 <MenuItem x:Name="MenuClearItem"
                           Header="Очистить"
                           Click="ClearAction_Click"/>
+                <Separator/>
+                <MenuItem x:Name="MenuOpProfitPerEmployee"
+                          Header="Годовая прибыль на одного работника"
+                          Click="OperationMenuItem_Click"/>
+                <MenuItem x:Name="MenuOpMonthlyProfit"
+                          Header="Среднемесячная прибыль предприятия"
+                          Click="OperationMenuItem_Click"/>
+                <MenuItem x:Name="MenuOpScale"
+                          Header="Масштаб предприятия по числу сотрудников"
+                          Click="OperationMenuItem_Click"/>
                 <Separator/>
                 <MenuItem x:Name="MenuExitItem"
                           Header="Выход"
@@ -64,16 +74,16 @@
             </StackPanel>
         </Border>
 
-        <Grid Grid.Row="2" RowDefinitions="Auto,*" Margin="16">
-            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" Margin="14">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
                 <TextBlock Grid.Column="0"
                            Text="Показатели работы предприятия"
-                           FontSize="20"
+                           FontSize="18"
                            FontWeight="Bold"
                            Foreground="White"/>
                 <TextBlock Grid.Column="1"
                            Text="{Binding ElementName=CompanyNameInput, Path=Text, Mode=OneWay}"
-                           FontSize="14"
+                           FontSize="13"
                            Foreground="LightBlue"
                            VerticalAlignment="Bottom"
                            Margin="12,0,0,2"/>
@@ -84,8 +94,8 @@
                     BorderBrush="Gray"
                     BorderThickness="1"
                     CornerRadius="6"
-                    Padding="16">
-                <StackPanel Spacing="12">
+                    Padding="14">
+                <StackPanel Spacing="10">
                     <Grid ColumnDefinitions="230,*" VerticalAlignment="Center">
                         <TextBlock Grid.Column="0"
                                    Text="Название предприятия:"
@@ -117,50 +127,13 @@
                             BorderBrush="Gray"
                             BorderThickness="1"
                             CornerRadius="4"
-                            Padding="10">
-                        <StackPanel Spacing="6">
-                            <TextBlock Text="Выберите операцию:"
-                                       FontWeight="SemiBold"
-                                       Foreground="White"/>
-                            <RadioButton x:Name="ProfitPerEmployeeRadio"
-                                         GroupName="OperationGroup"
-                                         IsChecked="True"
-                                         Foreground="White"
-                                         Content="Годовая прибыль на одного работника"/>
-                            <RadioButton x:Name="MonthlyProfitRadio"
-                                         GroupName="OperationGroup"
-                                         Foreground="White"
-                                         Content="Среднемесячная прибыль предприятия"/>
-                            <RadioButton x:Name="EnterpriseScaleRadio"
-                                         GroupName="OperationGroup"
-                                         Foreground="White"
-                                         Content="Масштаб предприятия по числу сотрудников"/>
-                        </StackPanel>
-                    </Border>
-
-                    <StackPanel Orientation="Horizontal" Spacing="20">
-                        <CheckBox x:Name="ShowInRublesCheckBox"
-                                  Foreground="White"
-                                  Content="Показать прибыль в рублях вместо тыс. руб."/>
-                        <CheckBox Foreground="LightGray"
-                                  Content="Дублировать режим рублей"
-                                  IsChecked="{Binding ElementName=ShowInRublesCheckBox, Path=IsChecked, Mode=TwoWay}"/>
-                    </StackPanel>
-
-                    <Button x:Name="CalculateButton"
-                            Content="Рассчитать"
-                            Width="140"
-                            Height="34"
-                            HorizontalAlignment="Left"
-                            Click="CalculateAction_Click"/>
-
-                    <Border Background="DimGray"
-                            BorderBrush="Gray"
-                            BorderThickness="1"
-                            CornerRadius="4"
-                            Padding="12"
-                            MinHeight="72">
+                            Padding="10"
+                            MinHeight="74">
                         <StackPanel Spacing="4">
+                            <TextBlock x:Name="OperationLabel"
+                                       Text="Операция: Годовая прибыль на одного работника"
+                                       FontSize="12"
+                                       Foreground="LightGray"/>
                             <TextBlock Text="Результат:"
                                        FontWeight="SemiBold"
                                        Foreground="LightBlue"/>
@@ -172,13 +145,6 @@
                     </Border>
                 </StackPanel>
             </Border>
-        </Grid>
-
-        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="16,0,16,12">
-            <TextBlock Grid.Column="0"
-                       x:Name="StatusText"
-                       Text="Этап 6: название и значок приложения"
-                       Foreground="LightGray"/>
         </Grid>
     </Grid>
 </Window>

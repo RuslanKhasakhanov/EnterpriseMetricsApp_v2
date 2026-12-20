@@ -2,10 +2,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="380"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="420"
         x:Class="EnterpriseMetricsApp.SettingsWindow"
-        Width="520" Height="380"
-        MinWidth="460" MinHeight="340"
+        Width="520" Height="420"
+        MinWidth="460" MinHeight="380"
         Background="DarkSlateGray"
         WindowStartupLocation="CenterOwner"
         Title="Настройки — Вариант 21">
@@ -24,7 +24,7 @@
                 BorderThickness="1"
                 CornerRadius="6"
                 Padding="14">
-            <StackPanel Spacing="12">
+            <StackPanel Spacing="14">
                 <Grid ColumnDefinitions="220,*" VerticalAlignment="Center">
                     <TextBlock Grid.Column="0"
                                Text="Операция по умолчанию:"
@@ -39,14 +39,37 @@
                     </ComboBox>
                 </Grid>
 
-                <CheckBox x:Name="DefaultRublesCheckBox"
-                          Foreground="White"
-                          Content="Показывать прибыль в рублях по умолчанию"/>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Единицы измерения по умолчанию:"
+                               Foreground="White"/>
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <RadioButton x:Name="DefaultThousandsRadio"
+                                     GroupName="DefaultUnitsGroup"
+                                     IsChecked="True"
+                                     Foreground="White"
+                                     Content="В тыс. руб."/>
+                        <RadioButton x:Name="DefaultRublesRadio"
+                                     GroupName="DefaultUnitsGroup"
+                                     Foreground="White"
+                                     Content="В рублях"/>
+                    </StackPanel>
+                </StackPanel>
 
-                <CheckBox x:Name="ShowToolbarOnStartCheckBox"
-                          Foreground="White"
-                          IsChecked="True"
-                          Content="Показывать панель инструментов при запуске"/>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Панель инструментов при запуске:"
+                               Foreground="White"/>
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <RadioButton x:Name="ShowToolbarOnStartRadio"
+                                     GroupName="ToolbarStartGroup"
+                                     IsChecked="True"
+                                     Foreground="White"
+                                     Content="Показывать"/>
+                        <RadioButton x:Name="HideToolbarOnStartRadio"
+                                     GroupName="ToolbarStartGroup"
+                                     Foreground="White"
+                                     Content="Скрывать"/>
+                    </StackPanel>
+                </StackPanel>
             </StackPanel>
         </Border>
 

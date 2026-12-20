@@ -104,8 +104,10 @@ public partial class SettingsWindow : Window
         };
 
         DefaultOperationComboBox.SelectedIndex = Math.Clamp(ResultSettings.DefaultOperationIndex, 0, 2);
-        DefaultRublesCheckBox.IsChecked = ResultSettings.DefaultShowInRubles;
-        ShowToolbarOnStartCheckBox.IsChecked = ResultSettings.ShowToolbarOnStart;
+        DefaultRublesRadio.IsChecked = ResultSettings.DefaultShowInRubles;
+        DefaultThousandsRadio.IsChecked = !ResultSettings.DefaultShowInRubles;
+        ShowToolbarOnStartRadio.IsChecked = ResultSettings.ShowToolbarOnStart;
+        HideToolbarOnStartRadio.IsChecked = !ResultSettings.ShowToolbarOnStart;
     }
 
     private void SaveButton_Click(object? sender, RoutedEventArgs e)
@@ -113,8 +115,8 @@ public partial class SettingsWindow : Window
         ResultSettings = new AppSettings
         {
             DefaultOperationIndex = Math.Clamp(DefaultOperationComboBox.SelectedIndex, 0, 2),
-            DefaultShowInRubles = DefaultRublesCheckBox.IsChecked == true,
-            ShowToolbarOnStart = ShowToolbarOnStartCheckBox.IsChecked == true
+            DefaultShowInRubles = DefaultRublesRadio.IsChecked == true,
+            ShowToolbarOnStart = ShowToolbarOnStartRadio.IsChecked == true
         };
 
         Close(true);

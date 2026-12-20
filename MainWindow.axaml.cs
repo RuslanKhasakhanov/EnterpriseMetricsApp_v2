@@ -8,27 +8,73 @@ namespace EnterpriseMetricsApp;
 public partial class MainWindow : Window
 {
     private AppSettings _settings;
+    private bool _isApplyingSettings;
+    private int _selectedOperationIndex = 0;
 
     public MainWindow()
     {
         InitializeComponent();
         _settings = AppSettings.Load();
         ApplySettingsToWindow(_settings);
-        StatusText.Text = "Этап 6: иконка приложения и оформление";
+        HookAutoCalculate();
+    }
+
+    private void HookAutoCalculate()
+    {
+        CompanyNameInput.TextChanged += (_, _) => OnInputChanged();
+        EmployeesCountInput.TextChanged += (_, _) => OnInputChanged();
+        AnnualProfitInput.TextChanged += (_, _) => OnInputChanged();
+    }
+
+    private void OnInputChanged()
+    {
+        if (_isApplyingSettings)
+            return;
+
+        ExecuteCalculation(showErrors: false);
     }
 
     private void ApplySettingsToWindow(AppSettings settings)
     {
-        ProfitPerEmployeeRadio.IsChecked = settings.DefaultOperationIndex == 0;
-        MonthlyProfitRadio.IsChecked = settings.DefaultOperationIndex == 1;
-        EnterpriseScaleRadio.IsChecked = settings.DefaultOperationIndex == 2;
-
-        ShowInRublesCheckBox.IsChecked = settings.DefaultShowInRubles;
-        ToolBarPanel.IsVisible = settings.ShowToolbarOnStart;
-        UpdateToolbarLabels();
+        _isApplyingSettings = true;
+        try
+        {
+            SetOperationIndex(settings.DefaultOperationIndex);
+            ToolBarPanel.IsVisible = settings.ShowToolbarOnStart;
+            UpdateToolbarLabels();
+        }
+        finally
+        {
+            _isApplyingSettings = false;
+        }
     }
 
-    private void CalculateAction_Click(object? sender, RoutedEventArgs e) => ExecuteCalculation();
+    private void SetOperationIndex(int index)
+    {
+        _selectedOperationIndex = Math.Clamp(index, 0, 2);
+
+        OperationLabel.Text = _selectedOperationIndex switch
+        {
+            0 => "Операция: Годовая прибыль на одного работника",
+            1 => "Операция: Среднемесячная прибыль предприятия",
+            _ => "Операция: Масштаб предприятия по числу сотрудников"
+        };
+    }
+
+    private void OperationMenuItem_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender == MenuOpProfitPerEmployee)
+            SetOperationIndex(0);
+        else if (sender == MenuOpMonthlyProfit)
+            SetOperationIndex(1);
+        else if (sender == MenuOpScale)
+            SetOperationIndex(2);
+
+        ExecuteCalculation(showErrors: false);
+    }
+
+    private void CalculateAction_Click(object? sender, RoutedEventArgs e) =>
+        ExecuteCalculation(showErrors: true);
 
     private void ClearAction_Click(object? sender, RoutedEventArgs e) => ClearFields();
 
@@ -39,7 +85,6 @@ public partial class MainWindow : Window
         bool nextVisible = !ToolBarPanel.IsVisible;
         ToolBarPanel.IsVisible = nextVisible;
         UpdateToolbarLabels();
-        StatusText.Text = nextVisible ? "Панель инструментов отображается." : "Панель инструментов скрыта.";
     }
 
     private async void SettingsAction_Click(object? sender, RoutedEventArgs e)
@@ -53,11 +98,7 @@ public partial class MainWindow : Window
             _settings.Save();
             ApplySettingsToWindow(_settings);
             ResultText.Text = $"Настройки сохранены в файл: {AppSettings.GetSettingsFilePath()}";
-            StatusText.Text = "Настройки применены и сохранены.";
-        }
-        else
-        {
-            StatusText.Text = "Изменение настроек отменено.";
+            ExecuteCalculation(showErrors: false);
         }
     }
 
@@ -65,8 +106,7 @@ public partial class MainWindow : Window
     {
         ResultText.Text =
             "Вариант 21: Показатели работы предприятия.\n" +
-            "Операции: прибыль на работника, среднемесячная прибыль, масштаб предприятия; перевод в рубли.";
-        StatusText.Text = "Открыта справка о программе.";
+            "Операции: прибыль на работника, среднемесячная прибыль, масштаб предприятия.";
     }
 
     private void UpdateToolbarLabels()
@@ -78,19 +118,21 @@ public partial class MainWindow : Window
         ToolHideBarButton.Content = isVisible ? "Скрыть панель" : "Показать панель";
     }
 
-    private void ExecuteCalculation()
+    private void ExecuteCalculation(bool showErrors)
     {
         string companyName = CompanyNameInput.Text?.Trim() ?? string.Empty;
         if (string.IsNullOrWhiteSpace(companyName))
         {
-            SetError("Введите название предприятия.");
+            if (showErrors)
+                SetError("Введите название предприятия.");
             return;
         }
 
         if (!int.TryParse(EmployeesCountInput.Text?.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out int employees)
             || employees <= 0)
         {
-            SetError("Количество работников должно быть целым числом больше 0.");
+            if (showErrors)
+                SetError("Количество работников должно быть целым числом больше 0.");
             return;
         }
 
@@ -98,39 +140,27 @@ public partial class MainWindow : Window
         if (!double.TryParse(profitRaw, NumberStyles.Float, CultureInfo.InvariantCulture, out double annualProfitK)
             || !double.IsFinite(annualProfitK))
         {
-            SetError("Годовая прибыль должна быть корректным числом (в тыс. руб.).");
+            if (showErrors)
+                SetError("Годовая прибыль должна быть корректным числом (в тыс. руб.).");
             return;
         }
 
-        bool inRubles = ShowInRublesCheckBox.IsChecked == true;
-        double multiplier = inRubles ? 1000.0 : 1.0;
-        string unit = inRubles ? "руб." : "тыс. руб.";
-        double profit = annualProfitK * multiplier;
+        string resultLine = _selectedOperationIndex switch
+        {
+            0 => $"Годовая прибыль на 1 работника: {annualProfitK / employees:N2} тыс. руб.",
+            1 => $"Среднемесячная прибыль: {annualProfitK / 12.0:N2} тыс. руб.",
+            2 => $"Масштаб предприятия: {GetEnterpriseScale(employees)} ({employees} чел.)",
+            _ => string.Empty
+        };
 
-        string resultLine;
-        if (ProfitPerEmployeeRadio.IsChecked == true)
+        if (string.IsNullOrEmpty(resultLine))
         {
-            double perEmployee = profit / employees;
-            resultLine = $"Годовая прибыль на 1 работника: {perEmployee:N2} {unit}";
-        }
-        else if (MonthlyProfitRadio.IsChecked == true)
-        {
-            double monthly = profit / 12.0;
-            resultLine = $"Среднемесячная прибыль: {monthly:N2} {unit}";
-        }
-        else if (EnterpriseScaleRadio.IsChecked == true)
-        {
-            string scale = GetEnterpriseScale(employees);
-            resultLine = $"Масштаб предприятия: {scale} ({employees} чел.)";
-        }
-        else
-        {
-            SetError("Выберите операцию.");
+            if (showErrors)
+                SetError("Выберите операцию.");
             return;
         }
 
         ResultText.Text = $"Предприятие: {companyName}\n{resultLine}";
-        StatusText.Text = "Расчёт выполнен успешно.";
     }
 
     private static string GetEnterpriseScale(int employeesCount)
@@ -147,18 +177,24 @@ public partial class MainWindow : Window
 
     private void ClearFields()
     {
-        CompanyNameInput.Text = string.Empty;
-        EmployeesCountInput.Text = string.Empty;
-        AnnualProfitInput.Text = string.Empty;
+        _isApplyingSettings = true;
+        try
+        {
+            CompanyNameInput.Text = string.Empty;
+            EmployeesCountInput.Text = string.Empty;
+            AnnualProfitInput.Text = string.Empty;
+        }
+        finally
+        {
+            _isApplyingSettings = false;
+        }
 
         ApplySettingsToWindow(_settings);
         ResultText.Text = "Ожидание расчёта...";
-        StatusText.Text = "Поля очищены.";
     }
 
     private void SetError(string message)
     {
-        ResultText.Text = "Ожидание расчёта...";
-        StatusText.Text = $"Ошибка: {message}";
+        ResultText.Text = $"Ошибка: {message}";
     }
 }
