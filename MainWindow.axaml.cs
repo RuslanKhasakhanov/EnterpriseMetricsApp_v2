@@ -41,7 +41,6 @@ public partial class MainWindow : Window
         {
             SetOperationIndex(settings.DefaultOperationIndex);
             ToolBarPanel.IsVisible = settings.ShowToolbarOnStart;
-            UpdateToolbarLabels();
         }
         finally
         {
@@ -78,15 +77,6 @@ public partial class MainWindow : Window
 
     private void ClearAction_Click(object? sender, RoutedEventArgs e) => ClearFields();
 
-    private void ExitAction_Click(object? sender, RoutedEventArgs e) => Close();
-
-    private void ToggleToolbar_Click(object? sender, RoutedEventArgs e)
-    {
-        bool nextVisible = !ToolBarPanel.IsVisible;
-        ToolBarPanel.IsVisible = nextVisible;
-        UpdateToolbarLabels();
-    }
-
     private async void SettingsAction_Click(object? sender, RoutedEventArgs e)
     {
         var dialog = new SettingsWindow(_settings);
@@ -100,22 +90,6 @@ public partial class MainWindow : Window
             ResultText.Text = $"Настройки сохранены в файл: {AppSettings.GetSettingsFilePath()}";
             ExecuteCalculation(showErrors: false);
         }
-    }
-
-    private void AboutAction_Click(object? sender, RoutedEventArgs e)
-    {
-        ResultText.Text =
-            "Вариант 21: Показатели работы предприятия.\n" +
-            "Операции: прибыль на работника, среднемесячная прибыль, масштаб предприятия.";
-    }
-
-    private void UpdateToolbarLabels()
-    {
-        bool isVisible = ToolBarPanel.IsVisible;
-        MenuToggleToolbarItem.Header = isVisible
-            ? "Скрыть панель инструментов"
-            : "Показать панель инструментов";
-        ToolHideBarButton.Content = isVisible ? "Скрыть панель" : "Показать панель";
     }
 
     private void ExecuteCalculation(bool showErrors)

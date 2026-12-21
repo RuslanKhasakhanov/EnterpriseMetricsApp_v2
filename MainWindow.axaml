@@ -30,28 +30,12 @@
                 <MenuItem x:Name="MenuOpScale"
                           Header="Масштаб предприятия по числу сотрудников"
                           Click="OperationMenuItem_Click"/>
-                <Separator/>
-                <MenuItem x:Name="MenuExitItem"
-                          Header="Выход"
-                          Click="ExitAction_Click"/>
-            </MenuItem>
-
-            <MenuItem Header="Вид">
-                <MenuItem x:Name="MenuToggleToolbarItem"
-                          Header="Скрыть панель инструментов"
-                          Click="ToggleToolbar_Click"/>
             </MenuItem>
 
             <MenuItem Header="Настройки">
                 <MenuItem x:Name="MenuSettingsItem"
                           Header="Параметры окна..."
                           Click="SettingsAction_Click"/>
-            </MenuItem>
-
-            <MenuItem Header="Справка">
-                <MenuItem x:Name="MenuAboutItem"
-                          Header="О задании (Вариант 21)"
-                          Click="AboutAction_Click"/>
             </MenuItem>
         </Menu>
 
@@ -68,9 +52,6 @@
                 <Button x:Name="ToolClearButton"
                         Content="Очистить"
                         Click="ClearAction_Click"/>
-                <Button x:Name="ToolHideBarButton"
-                        Content="Скрыть панель"
-                        Click="ToggleToolbar_Click"/>
             </StackPanel>
         </Border>
 
